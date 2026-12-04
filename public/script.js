@@ -530,6 +530,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let startX = 0;
     let activeIndex = 0;
 
+    let clickedCard = null;
+
+    const projectPopup = document.querySelector(".projects-popup");
+    const closeProjectPopup = document.getElementById("close-projects-popup");
+
+    const popupImage = document.getElementById("popup-project-img");
+    const popupTitle = document.querySelector(".popup-project-title");
+    const popupCategory = document.querySelector(".popup-project-category");
+    const popupDescription = document.querySelector(".popup-project-desc");
+
     function updateGallery(){
         const total = galleryCards.length;
 
@@ -555,6 +565,8 @@ document.addEventListener('DOMContentLoaded', () => {
     gallery.addEventListener('pointerdown', (e) => {
         startX = e.clientX;
         isDragging = true;
+        clickedCard = e.target.closest(".gallery-card");
+
         gallery.classList.add("dragging");
         gallery.setPointerCapture(e.pointerId)
     });
@@ -566,9 +578,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if(Math.abs(distance) > 40){
             moveGallery(distance < 0 ? 1 : -1);
+        } else if(clickedCard === galleryCards[activeIndex]){
+            openProject(clickedCard);
         }
 
         isDragging = false;
+        clickedCard = null;
         gallery.classList.remove("dragging");
     });
 
@@ -594,6 +609,34 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, 50);
     }, {passive: false});
+
+    function openProject(card){
+        const img = card.querySelector("img");
+        const title = card.querySelector(".project-title");
+        const category = card.querySelector(".project-category");
+
+        popupImage.src = img.src;
+        popupTitle.textContent = title.textContent;
+        popupCategory.textContent = category.textContent;
+
+        const descriptions = {
+            "Scientific Calculator" : "A Scientific Calculator built using HTML, CSS, and JavaScript. It supports basic arithmetic operations, trigonometric functions, logarithmic functions, and more. It comes with a usable display and works exactly like a real scientific calculator. Additionally, the calculator has a feature to change the unit of degree between degrees and radians for different applications.",
+            "Graphing Calculator" : "A Graphing Calculator built using HTML, CSS, and JavaScript. It allows users to plot mathematical functions and visualize their graphs. The calculator supports various mathematical functions and provides an interactive interface for exploring mathematical concepts. Users can input equations, adjust zoom and pan across the graph to analyze the  functions through graphical representations.",
+            "3D Calculator" : "A 3D Calculator built using HTML, CSS, and JavaScript. It provides a three-dimensional interface for performing calculations and visualizing mathematical concepts in 3D space. The calculator supports various mathematical operations and allows users to explore mathematical functions in a three-dimensional environment. It comes with zoom and pan features to navigate through the 3D plane and analyze mathematical functions from different perspectives.",
+            "Math Game" : "A Math Game built using Godot Engine. Inspired by the classic game 'Flappy Bird', this game challenges players to navigate through a series of obstacles while solving math problems. Players must answer math questions correctly to progress through the game, combining fun gameplay with educational content.",
+            "Beatbaker" : "A javascript made website that allows users to create beats using a various piano sounds and drum sounds of kick and snare. Users can create their own beats and save them for later by downloading the beat as a .wav file. The website provides an interactive interface for users to experiment with different sounds and create unique beats.",
+            "Birthday Guesser" : "A Birthday Guesser built using HTML, CSS, and JavaScript. It is a fun and interactive game that allows users to guess the birthday of a person based on a series of questions. The game uses a simple algorithm to narrow down the date based on the user's responses. It is designed to be entertaining and engaging for users of all ages. Additionally, it comes with a calculator feature to help the user calculate the equations asked by the birthday guesser. Once the user gets the final sum, it uses the algorithm to find the birthday of the person.",
+            "Caesar Cipher" : "A Caesar Cipher built using HTML, CSS, and JavaScript. It is a simple encryption technique that shifts the letters of the alphabet by a fixed number of positions. Users can input text and specify the shift value to encrypt or decrypt messages. The Caesar Cipher is a classic example of a substitution cipher and is often used for educational purposes to demonstrate basic cryptography concepts.",
+            "Portfolio Website" : "A personal portfolio website built using HTML, CSS, and JavaScript. It showcases the projects, skills and experiences of the developer. The website is designed to be visually appealing and user friendly, providing an overview of the developer's work and achievments. It includes sections for the projects shown, a resume, and contact information. The website is made by one of our Clubs members.",
+        };
+
+        popupDescription.textContent = descriptions[title.textContent] || "More info soon!";
+        projectPopup.classList.add("active");
+    }
+
+    function closeProject(){
+        projectPopup.classList.remove("active");
+    }
 
     updateGallery();
 
