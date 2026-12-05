@@ -536,9 +536,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeProjectPopup = document.getElementById("close-projects-popup");
 
     const popupImage = document.getElementById("popup-project-img");
-    const popupTitle = document.querySelector(".popup-project-title");
-    const popupCategory = document.querySelector(".popup-project-category");
-    const popupDescription = document.querySelector(".popup-project-desc");
+    const popupTitle = document.querySelector(".project-popup-title");
+    const popupCategory = document.querySelector(".project-popup-category");
+    const popupDescription = document.querySelector(".project-popup-desc");
 
     function updateGallery(){
         const total = galleryCards.length;
@@ -578,7 +578,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if(Math.abs(distance) > 40){
             moveGallery(distance < 0 ? 1 : -1);
-        } else if(clickedCard === galleryCards[activeIndex]){
+        } else if(clickedCard){
             openProject(clickedCard);
         }
 
@@ -637,6 +637,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeProject(){
         projectPopup.classList.remove("active");
     }
+
+    closeProjectPopup.addEventListener("click", closeProject);
+
+    projectPopup.addEventListener("click", (e) => {
+        if(e.target === projectPopup){
+            closeProject();
+        }
+    });
 
     updateGallery();
 
