@@ -536,9 +536,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeProjectPopup = document.getElementById("close-projects-popup");
 
     const popupImage = document.getElementById("popup-project-img");
-    const popupTitle = document.querySelector(".popup-project-title");
-    const popupCategory = document.querySelector(".popup-project-category");
-    const popupDescription = document.querySelector(".popup-project-desc");
+    const popupTitle = document.querySelector(".project-popup-title");
+    const popupCategory = document.querySelector(".project-popup-category");
+    const popupDescription = document.querySelector(".project-popup-desc");
+
+    const popupGit = document.getElementById("popup-project-git");
+    const popupDemo = document.getElementById("popup-project-link");
 
     function updateGallery(){
         const total = galleryCards.length;
@@ -578,7 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if(Math.abs(distance) > 40){
             moveGallery(distance < 0 ? 1 : -1);
-        } else if(clickedCard === galleryCards[activeIndex]){
+        } else if(clickedCard){
             openProject(clickedCard);
         }
 
@@ -630,13 +633,61 @@ document.addEventListener('DOMContentLoaded', () => {
             "Portfolio Website" : "A personal portfolio website built using HTML, CSS, and JavaScript. It showcases the projects, skills and experiences of the developer. The website is designed to be visually appealing and user friendly, providing an overview of the developer's work and achievments. It includes sections for the projects shown, a resume, and contact information. The website is made by one of our Clubs members.",
         };
 
+        const projectLinks = {
+            "Scientific Calculator" : {
+                git: "https://github.com/shauryaupadhyaya/graphy",
+                demo: "https://graphycalculator.vercel.app/calc.html"
+            },
+            "Graphing Calculator" : {
+                git: "https://github.com/shauryaupadhyaya/graphy",
+                demo: "https://graphycalculator.vercel.app/graphing.html"
+            },
+            "3D Calculator" : {
+                git: "https://github.com/shauryaupadhyaya/graphy",
+                demo: "https://graphycalculator.vercel.app/3d.html"
+            },
+            "Math Game" : {
+                git: "https://github.com/shauryaupadhyaya/graphy/tree/ashlesh-game",
+                demo: "https://glitch-purge.itch.io/math-flip-graphy"
+            },
+            "Beatbaker" : {
+                git: "https://github.com/shauryaupadhyaya/beatbaker",
+                demo: "https://beatbaker.vercel.app/"
+            },
+            "Birthday Guesser" : {
+                git: "https://github.com/nexora-droid/birthday-guesser",
+                demo: "https://birthday-guesser.vercel.app/"
+            },
+            "Caesar Cipher" : {
+                git: "https://github.com/nexora-droid/ceaser-cipher",
+                demo: "https://ceaser-decrypt-encrypt.vercel.app/"
+            },
+            "Portfolio Website" : {
+                git: "https://github.com/nexora-droid/personal-site",
+                demo: "https://ashleshweb.vercel.app/"
+            }
+        }
+
         popupDescription.textContent = descriptions[title.textContent] || "More info soon!";
+
+        const links = projectLinks[title.textContent];
+        popupGit.href = links.git;
+        popupDemo.href = links.demo;
+
         projectPopup.classList.add("active");
     }
 
     function closeProject(){
         projectPopup.classList.remove("active");
     }
+
+    closeProjectPopup.addEventListener("click", closeProject);
+
+    projectPopup.addEventListener("click", (e) => {
+        if(e.target === projectPopup){
+            closeProject();
+        }
+    });
 
     updateGallery();
 
