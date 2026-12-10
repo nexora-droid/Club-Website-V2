@@ -509,6 +509,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // timeline
     const timelineItems = document.querySelectorAll(".timeline-item");
 
+    const timelineData = [
+        {
+            date: "2025",
+            title: "Started NOVA Club",
+            description: "NOVA Club was founded in 2025 by our current president, Ashlesh Deshmukh. Along with the help of our current Game Dev Lead Tanay Sivakumar and our Vice President Shaurya Upadhyaya, Ashlesh started the club to help students learn and grow in the field of programming and game development. The club was started with the goal of providing students with the resources and support they need to succeed in their programming and game development endeavors with the help of Hack Club."
+        },
+        {
+            date: "2025",
+            title: "First Project",
+            description: "The first project of NOVA Club was the original club website, which was made by our current Vice President Shaurya Upadhyaya and President Ashlesh Deshmukh. The website was made using HTML, CSS, and JavaScript and was used to showcase the club's projects and events. The website was made to inform students about the club's activities and initiatives."
+        },
+        {
+            date: "2025",
+            title: "First Workshop",
+            description: "The first workshop of NOVA Club was a workshop on HTML, CSS, and JavaScript known as Boba Drops. The workshop was conducted by our current Vice President Shaurya Upadhyaya along with our President Ashlesh Deshmukh and was attended by students from various grades. The workshop was aimed at teaching students the basics of web development and how to create their first websites. The workshop was a success, helping all the club members gain a better understanding of the subject."
+        },
+        {
+            date: "2026",
+            title: "One Year Complete",
+            description: "After one year of operation, NOVA Club has successfully completed its first year with numerous projects and events under its belt. The club continues to grow and provide valuable opportunities for students to learn and excel in programming and game development."
+        },
+        {
+            date: "2026",
+            title: "Club Website Rework",
+            description: "After one year of operation, our President Ashlesh Deshmukh and Vice President Shaurya Upadhyaya decided to rework the club website to make it more user friendly and helpful to our club members as well as students who are interested in joining the club. The new website was made using HTML, CSS, and JavaScript and consists of a new member and admin dashboard, a new project gallery, and an events section. The new website was made to provide students with a better experience and to showcase the club's projects and events in a more organized manner. It helps our club members keep track of their projects, events, and meetings all in one place. The new website was made to be more interactive for our club members and to provide them with a better experience. The new website was made to be more informative for students who are interested in joining the club and to provide them with a better understanding of the club's activities and initiatives."
+        }
+    ];
+
+    const timelinePopup = document.getElementById("timeline-popup");
+    const closeTimelinePopupBtn = document.getElementById("close-timeline-popup");
+
+    const timelinePopupTitle = document.getElementById("timeline-popup-title");
+    const timelinePopupDesc = document.getElementById("timeline-popup-desc");
+    const timelinePopupDate = document.getElementById("timeline-popup-date");
+
     const timelineObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if(entry.isIntersecting){
@@ -518,9 +553,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, {threshold: 0.4});
 
-    timelineItems.forEach((item) => {
+    timelineItems.forEach((item, index) => {
         timelineObserver.observe(item);
+
+        item.addEventListener("click", () => {
+            const data = timelineData[index];
+
+            timelinePopupTitle.textContent = data.title;
+            timelinePopupDate.textContent = data.date;
+            timelinePopupDesc.textContent = data.description;
+
+            timelinePopup.classList.add("active");
+        });
     });
+
+    function closeTimelinePopup(){
+        timelinePopup.classList.remove("active");
+    }
+
+    closeTimelinePopupBtn.addEventListener("click", closeTimelinePopup);
+
+    timelinePopup.addEventListener("click", (e) => {
+        if(e.target === timelinePopup){
+            timelinePopup.classList.remove("active");
+        }
+    })
 
     // projects gallery
     const gallery = document.getElementById("projectsGallery");
@@ -631,6 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "Birthday Guesser" : "A Birthday Guesser built using HTML, CSS, and JavaScript. It is a fun and interactive game that allows users to guess the birthday of a person based on a series of questions. The game uses a simple algorithm to narrow down the date based on the user's responses. It is designed to be entertaining and engaging for users of all ages. Additionally, it comes with a calculator feature to help the user calculate the equations asked by the birthday guesser. Once the user gets the final sum, it uses the algorithm to find the birthday of the person.",
             "Caesar Cipher" : "A Caesar Cipher built using HTML, CSS, and JavaScript. It is a simple encryption technique that shifts the letters of the alphabet by a fixed number of positions. Users can input text and specify the shift value to encrypt or decrypt messages. The Caesar Cipher is a classic example of a substitution cipher and is often used for educational purposes to demonstrate basic cryptography concepts.",
             "Portfolio Website" : "A personal portfolio website built using HTML, CSS, and JavaScript. It showcases the projects, skills and experiences of the developer. The website is designed to be visually appealing and user friendly, providing an overview of the developer's work and achievments. It includes sections for the projects shown, a resume, and contact information. The website is made by one of our Clubs members.",
+            "404 Space Runner" : "A 404 Space Runner built using HTML, CSS, and JavaScript using just the html canvas. This is a fun and interactive game that challenges players to navigate through a space themed environment while avoiding and blocking the aliens and their lasers. The players can press shift to activate the shield and block the lasers or simply jump over the aliens. The aim of the game is to keep going as long as you can and try to keep beating your high score. This game was made by one of our club members and is a fun way to pass the time while also being a 404 page for our own club website (the one you are on currently)."
         };
 
         const projectLinks = {
@@ -665,6 +723,10 @@ document.addEventListener('DOMContentLoaded', () => {
             "Portfolio Website" : {
                 git: "https://github.com/nexora-droid/personal-site",
                 demo: "https://ashleshweb.vercel.app/"
+            },
+            "404 Space Runner" : {
+                git: "https://github.com/nexora-droid/Club-Website-V2",
+                demo: "https://www.novaclub.dev/404"
             }
         }
 
