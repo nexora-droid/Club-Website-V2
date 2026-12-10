@@ -631,6 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "Birthday Guesser" : "A Birthday Guesser built using HTML, CSS, and JavaScript. It is a fun and interactive game that allows users to guess the birthday of a person based on a series of questions. The game uses a simple algorithm to narrow down the date based on the user's responses. It is designed to be entertaining and engaging for users of all ages. Additionally, it comes with a calculator feature to help the user calculate the equations asked by the birthday guesser. Once the user gets the final sum, it uses the algorithm to find the birthday of the person.",
             "Caesar Cipher" : "A Caesar Cipher built using HTML, CSS, and JavaScript. It is a simple encryption technique that shifts the letters of the alphabet by a fixed number of positions. Users can input text and specify the shift value to encrypt or decrypt messages. The Caesar Cipher is a classic example of a substitution cipher and is often used for educational purposes to demonstrate basic cryptography concepts.",
             "Portfolio Website" : "A personal portfolio website built using HTML, CSS, and JavaScript. It showcases the projects, skills and experiences of the developer. The website is designed to be visually appealing and user friendly, providing an overview of the developer's work and achievments. It includes sections for the projects shown, a resume, and contact information. The website is made by one of our Clubs members.",
+            "404 Space Runner" : "A 404 Space Runner built using HTML, CSS, and JavaScript using just the html canvas. This is a fun and interactive game that challenges players to navigate through a space themed environment while avoiding and blocking the aliens and their lasers. The players can press shift to activate the shield and block the lasers or simply jump over the aliens. The aim of the game is to keep going as long as you can and try to keep beating your high score. This game was made by one of our club members and is a fun way to pass the time while also being a 404 page for our own club website (the one you are on currently)."
         };
 
         const projectLinks = {
@@ -665,6 +666,10 @@ document.addEventListener('DOMContentLoaded', () => {
             "Portfolio Website" : {
                 git: "https://github.com/nexora-droid/personal-site",
                 demo: "https://ashleshweb.vercel.app/"
+            },
+            "404 Space Runner" : {
+                git: "https://github.com/nexora-droid/Club-Website-V2",
+                demo: "https://www.novaclub.dev/404"
             }
         }
 
